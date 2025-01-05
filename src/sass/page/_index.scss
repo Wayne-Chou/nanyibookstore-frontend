@@ -1,0 +1,373 @@
+body {
+  background-image: url("../img/bac.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+}
+.box {
+  max-width: 1230px;
+  width: 100%;
+}
+.main-target {
+  color: #514d94;
+  font-family: "Noto Sans TC";
+  font-size: 64px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 6.4px;
+  text-align: center;
+}
+.class-box {
+  .class-title {
+    box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.5);
+    background: #fff;
+
+    color: #514d94;
+    border: 5px solid transparent;
+    font-family: "Noto Sans TC";
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 1.5px;
+    padding: 8px 32px;
+    text-align: center;
+    max-width: 180px;
+    width: 100%;
+    margin: 0 auto 30px;
+  }
+}
+.title {
+  color: #fff;
+  text-align: center;
+  text-shadow: 2px 2px 0 #514d94, -2px -2px 0 #514d94, -2px 2px 0 #514d94,
+    2px -2px 0 #514d94, 2px 0 0 #514d94, -2px 0 0 #514d94, 0 2px 0 #514d94,
+    0 -2px 0 #514d94;
+
+  font-family: "Noto Sans TC";
+  font-size: 48px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 4.8px;
+  margin-bottom: 40px;
+}
+.content {
+  max-width: 1230px;
+  width: 100%;
+  margin: 0px auto 80px;
+  display: flex;
+  justify-content: space-between;
+  &.content-md {
+    max-width: 620px;
+  }
+  &.content-sm {
+    max-width: 420px;
+  }
+  div {
+    box-shadow: 0px 0px 9.841px 0px rgba(0, 0, 0, 0.5);
+  }
+}
+.img {
+  cursor: pointer;
+  border-radius: 9.481px;
+  border: 5px solid transparent;
+  box-shadow: 0px 0px 9.841px 0px rgba(0, 0, 0, 0.5);
+}
+.img img {
+  width: 100%;
+}
+.img.active {
+  border: 5px solid #f9be00;
+}
+.img.disabled {
+  pointer-events: none;
+}
+.img:hover {
+  border-radius: 9.481px;
+  border: 5px solid #f9be00;
+}
+
+.filter-btn {
+  max-width: 1230px;
+  width: 100%;
+  margin: 30px auto;
+  display: flex;
+  justify-content: space-around;
+}
+.filter-btn button {
+  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.5);
+  background: #fff;
+  cursor: pointer;
+  color: #514d94;
+  border: 5px solid transparent;
+  font-family: "Noto Sans TC";
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 1.5px;
+  padding: 8px 32px;
+}
+
+.filter-btn button:hover {
+  border: 5px solid #f9be00;
+}
+.filter-btn .disabled:hover {
+  border: 5px solid transparent;
+  cursor: auto;
+}
+.filter-box {
+  max-width: 1230px;
+  width: 100%;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: space-around;
+}
+.filter-flex {
+  display: flex;
+  gap: 30px;
+}
+.btn {
+  display: inline-block;
+  border-radius: 50px;
+  padding: 12px 50px;
+  border: 3px solid #514d94;
+  background: #fff;
+  color: #514d94;
+  font-family: "Noto Sans TC";
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+
+  line-height: 1;
+  box-shadow: 2px 5px #514d94;
+  transition: all 0.3s;
+  &:hover {
+    color: #fff;
+    border: 3px solid #fff;
+    background: #514d94;
+  }
+}
+.continue-box {
+  max-width: 1230px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-around;
+  display: none;
+
+  .btn {
+    display: inline-block;
+    border-radius: 50px;
+    padding: 12px 50px;
+    border: 3px solid #514d94;
+    background: #fff;
+    color: #514d94;
+    font-family: "Noto Sans TC";
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+
+    line-height: 1;
+    box-shadow: 2px 5px #514d94;
+    transition: all 0.3s;
+    &:hover {
+      color: #fff;
+      border: 3px solid #fff;
+      background: #514d94;
+    }
+  }
+  &.active {
+    display: flex;
+  }
+  &.button-group {
+    max-width: 1230px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    gap: 20px;
+    justify-content: flex-end;
+    .btn {
+      text-decoration: none;
+      background: #fbebae;
+      padding: 8px 32px;
+      color: #6c5836;
+      font-family: "Noto Sans TC";
+      font-size: 26px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+      letter-spacing: 1.3px;
+      box-shadow: 2px 5px #f9be00;
+      transition: all 0.3s;
+      border: none;
+      border-radius: unset;
+      &:hover {
+        color: #fff;
+        background: #f9be00;
+        box-shadow: 2px 5px #6c5836;
+      }
+      &.caption {
+        cursor: pointer;
+      }
+    }
+  }
+  &.btn-section {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+  }
+  .filter-black {
+    &.disabled {
+      color: #fff;
+      border: 3px solid #fff;
+      background: #bdbdbd;
+      box-shadow: 2px 5px #bdbdbd;
+      &:hover {
+        color: #fff;
+        border: 3px solid #fff;
+        background: #bdbdbd;
+      }
+    }
+  }
+  .filter-non-black {
+    &.disabled {
+      color: #fff;
+      border: 3px solid #fff;
+      background: #bdbdbd;
+      box-shadow: 2px 5px #bdbdbd;
+      &:hover {
+        color: #fff;
+        border: 3px solid #fff;
+        background: #bdbdbd;
+      }
+    }
+  }
+  .filter-short-feet {
+    &.disabled {
+      color: #fff;
+      border: 3px solid #fff;
+      background: #bdbdbd;
+      box-shadow: 2px 5px #bdbdbd;
+      &:hover {
+        color: #fff;
+        border: 3px solid #fff;
+        background: #bdbdbd;
+      }
+    }
+  }
+  .filter-non-short-feet {
+    &.disabled {
+      color: #fff;
+      border: 3px solid #fff;
+      background: #bdbdbd;
+      box-shadow: 2px 5px #bdbdbd;
+      &:hover {
+        color: #fff;
+        border: 3px solid #fff;
+        background: #bdbdbd;
+      }
+    }
+  }
+}
+.start-box {
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.jiansuo-img {
+  max-width: 1230px;
+  width: 100%;
+  margin: 0 auto;
+  img {
+    width: 100%;
+  }
+}
+
+// 排版
+.flex-style1 {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  #non-red-feet-button {
+    align-self: center;
+  }
+  .to-filter-red-lips {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+  }
+  #red-lips-button {
+    align-self: center;
+  }
+}
+
+/* 彈窗 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  border-radius: 10px;
+  border: 5px solid #f9be00;
+  background: #fffff6;
+  padding: 60px 50px;
+
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+  max-width: 600px;
+  .modal-title {
+    color: #6c5836;
+    font-family: "Noto Sans TC";
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+  }
+  p {
+    color: #6c5836;
+    font-family: "Noto Sans TC";
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 1.5px;
+  }
+  #close-modal,
+  #close-modal2 {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 40px;
+  }
+}
+
+.hidden {
+  display: none !important;
+}

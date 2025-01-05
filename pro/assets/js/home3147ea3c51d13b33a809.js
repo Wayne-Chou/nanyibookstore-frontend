@@ -1,0 +1,1 @@
+(()=>{var e=document.querySelector(".modal-overlay"),d=document.getElementById("close-modal");document.querySelector(".caption").addEventListener("click",(function(){e.classList.remove("hidden")})),d.addEventListener("click",(function(){e.classList.add("hidden")}))})();

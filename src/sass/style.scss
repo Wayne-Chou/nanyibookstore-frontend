@@ -1,20 +1,14 @@
 //base
-@import 'base/var';
-@import 'base/reset';
-@import 'base/extend';
+@import "base/var";
+@import "base/reset";
+@import "base/extend";
 
 //mixins
-@import 'mixins/mixins';
+@import "mixins/mixins";
 
 //layout
-@import 'layout/footer';
-@import 'layout/header';
+@import "layout/footer";
+@import "layout/header";
 
 //page
-@import 'page/index';
-
-.imgtest{
-    background-image: url("../img/1.png");
-    width: 100px;
-    height: 200px;
-}
+@import "page/index";
