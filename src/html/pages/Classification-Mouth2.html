@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    @@include('src/html/include/head.html')
+</head>
+
+<body>
+    @@include('src/html/include/header.html')
+    <!-- 第2倫嘴巴分配 -->
+    <div class="box">
+      <div class="title">鳥類</div>
+
+      <div class="class-box">
+        <div class="class-title">腳短</div>
+        <div class="content content-md">
+          <div class="img">
+            <img
+              src="assets/img/bird1.webp"
+              alt="Bird 1"
+              data-type="black"
+              data-lip-color="red-lips"
+            />
+          </div>
+          <div class="img">
+            <img
+              src="assets/img/bird2.webp"
+              alt="Bird 2"
+              data-type="black"
+              data-lip-color="non-red-lips"
+            />
+          </div>
+          <div class="img">
+            <img
+              src="assets/img/bird3.webp"
+              alt="Bird 3"
+              data-type="non-black"
+              data-lip-color="red-lips"
+              data-foot-size="short-foot"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-btn">
+        <div class="red-lips-btn flex-style1">
+          <button id="red-lips-button">嘴紅色</button>
+          <div class="to-filter-red-lips"></div>
+          <div class="continue-box">
+            <div>
+              <a class="btn" href="Classification-Crest.html">繼續分類</a>
+            </div>
+          </div>
+        </div>
+        <div class="non-red-lips-btn flex-style1">
+          <button id="non-red-lips-button">嘴非紅色</button>
+          <div class="to-filter-non-red-lips"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 彈窗 -->
+    <div class="modal-overlay hidden">
+      <div class="modal">
+        <p id="modal-message">特徵分類不對,請再仔細看看</p>
+        <button id="close-modal">x</button>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,14 +1,14 @@
-import bac from "../img/bac.webp";
+// import bac from "../img/bac.webp";
 
-import bird1 from "../img/bird1.webp";
-import bird2 from "../img/bird2.webp";
-import bird3 from "../img/bird3.webp";
-import bird4 from "../img/bird4.webp";
-import bird5 from "../img/bird5.webp";
-import logo from "../img/logo.webp";
-// 檢索表
-import rtrievaltablediagram1 from "../img/rtrieval-table-diagram1.webp";
-import rtrievaltablediagram2 from "../img/rtrieval-table-diagram2.webp";
+// import bird1 from "../img/bird1.webp";
+// import bird2 from "../img/bird2.webp";
+// import bird3 from "../img/bird3.webp";
+// import bird4 from "../img/bird4.webp";
+// import bird5 from "../img/bird5.webp";
+// import logo from "../img/logo.webp";
+// // 檢索表
+// import rtrievaltablediagram1 from "../img/rtrieval-table-diagram1.webp";
+// import rtrievaltablediagram2 from "../img/rtrieval-table-diagram2.webp";
 
 document.addEventListener("DOMContentLoaded", () => {
   // 設定唯一的 key

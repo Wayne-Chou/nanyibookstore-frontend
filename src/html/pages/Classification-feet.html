@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    @@include('src/html/include/head.html')
+</head>
+
+<body>
+    @@include('src/html/include/header.html')
+
+    <div class="box">
+      <div class="title">鳥類</div>
+      <div class="class-box">
+        <div class="class-title">身體非黑色</div>
+        <div class="content content-md">
+          <div class="img">
+            <img
+              src="assets/img/bird3.webp"
+              alt="Bird 3"
+              data-type="non-black"
+              data-feet-color="red-feet"
+            />
+          </div>
+          <div class="img">
+            <img
+              src="assets/img/bird4.webp"
+              alt="Bird 4"
+              data-type="non-black"
+              data-feet-color="non-red-feet"
+            />
+          </div>
+          <div class="img">
+            <img
+              src="assets/img/bird5.webp"
+              alt="Bird 5"
+              data-type="non-black"
+              data-feet-color="non-red-feet"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-btn">
+        <div class="red-feet-btn flex-style1">
+          <button id="red-feet-button">腳紅色</button>
+          <div class="filter-flex to-filter-red-feet"></div>
+        </div>
+        <div class="non-red-feet-btn flex-style1">
+          <button id="non-red-feet-button">腳非紅色</button>
+          <div class="filter-flex to-filter-non-red-feet"></div>
+          <div class="continue-box">
+            <div>
+              <a class="btn" href="Classification-flat-mouth.html">繼續分類</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 彈窗 -->
+    <div class="modal-overlay hidden">
+      <div class="modal">
+        <p id="modal-message">特徵分類不對,請再仔細看看</p>
+        <button id="close-modal">x</button>
+      </div>
+    </div>
+  </body>
+</html>

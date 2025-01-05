@@ -1,29 +1,21 @@
-# README #
+# Front tent setup guide
 
-This README would normally document whatever steps are necessary to get your application up and running.
+### Environment
+- node js version: v18.20.3 or higher
 
-### What is this repository for? ###
+### install project
+```sh
+npm install
+```
+### Run project
+```sh
+gulp
+```
+After run `gulp`, you'll get Local url and External url, use what you need to check the webspage.
+The app folder is only for front end development, no need to track.
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
-
-### How do I get set up? ###
-
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
-
-### Contribution guidelines ###
-
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+###  Build static content 
+```sh
+gulp build
+```
+Remember to run` sudo gulp build` before you push the code, it would create the static content for php engineer.
