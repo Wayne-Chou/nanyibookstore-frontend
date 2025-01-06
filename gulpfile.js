@@ -96,18 +96,18 @@ var config = {
 
 }
 
-var static_css_replace     = config.cssOut + config.css_out_name;
-var static_js_replace     = config.scriptOut + config.js_out_name;
-var static_plugins_replace     = config.scriptOut + config.plugins_out_name;
+var static_css_replace      = config.cssOut + config.css_out_name;
+var static_js_replace       = config.scriptOut + config.js_out_name;
+var static_plugins_replace  = config.scriptOut + config.plugins_out_name;
 
-var static_css_dir     = config.dist + config.cssOut;
-var static_js_dir     = config.dist + config.scriptOut;
-var static_image_dir     = config.dist +  config.imagesOut;
-var static_fonts_dir     = config.dist +  config.fontsOut;
-var static_plugins_dir = static_js_dir;
+var static_css_dir      = config.dist + config.cssOut;
+var static_js_dir       = config.dist + config.scriptOut;
+var static_image_dir    = config.dist +  config.imagesOut;
+var static_fonts_dir    = config.dist +  config.fontsOut;
+var static_plugins_dir  = static_js_dir;
 
 
-// Sass Task
+// Sass Task for development
 function scssTask(){
   return src(config.scssSrc, { sourcemaps: true })
     .pipe(sass({
@@ -117,10 +117,11 @@ function scssTask(){
     // .pipe(sassUnicode())
     .pipe(postcss([autoprefixer()]))
     // .pipe(postcss([autoprefixer(),cssnano()]))
-    .pipe(dest(config.dev_scss_dest, { sourcemaps: '.' }));
+    .pipe(dest(config.dev_scss_dest, { sourcemaps: '.' }))
+    .pipe(browsersync.stream());
 }
 
-// JavaScript Task
+// Duplicate javascript for development
 function jsTask(){
   return src(config.jsSrc, { sourcemaps: true })
     .pipe(changed(config.dev_js_dest))
@@ -129,7 +130,7 @@ function jsTask(){
 }
 
 
-// JavaScript Task
+// Duplicate plugins js for development
 function pluginsTask(){
   return src(config.pluginsSrc, { sourcemaps: true })
     .pipe(changed(config.dev_plugins_dest))
@@ -138,7 +139,7 @@ function pluginsTask(){
 }
 
 
-// JavaScript Task
+//  Duplicate images for development
 function imgTask(){
   return src(config.imgSrc, {encoding: false})
     .pipe(changed(config.dev_img_dest))
@@ -147,7 +148,7 @@ function imgTask(){
 }
 
 
-// Font Task
+// Duplicate fonts for development
 function fontsTask(){
   return src(config.fontsSrc, {encoding: false})
     .pipe(changed(config.dev_fonts_dest))
@@ -155,7 +156,7 @@ function fontsTask(){
 }
 
 
-// fileinclude Task
+// fileinclude Task, combine html for development
 function fileincludeTask(){
   return src(config.fileincludeSrc)
     .pipe(fileinclude({
@@ -181,7 +182,7 @@ function fileincludeTask(){
 }
 
 
-// clear app Task
+// clear app Task, delete app folder before development
 function clearApp() {
     return src(config.baseDir, {
             allowEmpty: true
@@ -192,7 +193,7 @@ function clearApp() {
 
 
 
-// clear Task
+// clear dist Task, delete dist folder before publish
 function clearTask() {
     return src(config.dist, {
             allowEmpty: true
@@ -201,7 +202,7 @@ function clearTask() {
         // .pipe(dest(config.dist));
 }
 
-// build html Task
+// build html Task, beautify html format
 function buildHtmlTask(){
   return src(config.htmlSrc)
 
@@ -226,7 +227,7 @@ function buildHtmlTask(){
 }
 
 
-// cleanCSS Task
+// clean CSS Task, minify css files, remove comments, remove source map.
 function cleanCSSTask(){
   return src(config.cssSrc)
     .pipe(concat(config.css_out_name))
@@ -237,7 +238,7 @@ function cleanCSSTask(){
 }
 
 
-// cleanCSS Task
+// clean javascript Task, concat js files to one
 function cleanJsTask(){
   return src(config.jsDir)
     .pipe(concat(config.js_out_name))
@@ -246,7 +247,7 @@ function cleanJsTask(){
 }
 
 
-// cleanCSS Task
+// clean plugins js Task, concat plugins js files to one
 function cleanPluginsTask(){
   return src(config.pluginsDir)
     .pipe(concat(config.plugins_out_name))
@@ -255,7 +256,7 @@ function cleanPluginsTask(){
 }
 
 
-// cleanImg Task
+// Duplicate images for publish
 function cleanImgTask(){
   return src(config.imageDir, {encoding: false})
     // .pipe(webp({ encoding: false }))
@@ -263,7 +264,7 @@ function cleanImgTask(){
 }
 
 
-// cleanImg Task
+// Duplicate fonts for publish
 function cleanFontsTask(){
   return src(config.fontsDir, {encoding: false})
     // .pipe(webp({ encoding: false }))
@@ -271,7 +272,7 @@ function cleanFontsTask(){
 }
 
 
-// Browsersync Tasks
+// Browsersync for development
 function browsersyncServe(cb){
   browsersync.init({
     server: {
@@ -282,13 +283,14 @@ function browsersyncServe(cb){
   cb();
 }
 
+// Browser reload
 function browsersyncReload(cb){
   browsersync.reload();
   cb();
 }
 
 
-// Browsersync Tasks
+// Browsersync for publish
 function browsersyncDist(cb){
   browsersync.init({
     server: {
@@ -303,7 +305,7 @@ function browsersyncDist(cb){
 function watchTask(){
   watch('app/*.html', browsersyncReload);
   watch(config.htmlIncludeSrc, fileincludeTask);
-  watch(config.scssWatchSrc, series(scssTask, browsersyncReload));
+  watch(config.scssWatchSrc, series(scssTask));
   watch(config.jsSrc, series(jsTask, browsersyncReload));
   watch(config.imgSrc, series(imgTask, browsersyncReload));
   // watch(config.fontsSrc, series(fontsTask, browsersyncReload));
