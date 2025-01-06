@@ -177,8 +177,8 @@ function fileincludeTask(){
     .pipe(beautify.html({ 
       wrap_line_length: 0, 
       indent_size: 2 
-    }))    
-    .pipe(dest('app/', {mode: 0444}));
+    }))  
+    .pipe(dest('app/'));  
 }
 
 
