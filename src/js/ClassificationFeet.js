@@ -11,20 +11,16 @@
 //   const nonRedFeetZone = document.querySelector(".to-filter-non-red-feet");
 //   // 繼續分類區塊
 //   const continueBox = document.querySelectorAll(".continue-box");
-
+//   // 原本鳥類區塊
+//   const classBox = document.querySelector(".class-box");
 //   // 遮罩
 //   const modalOverlay = document.querySelector(".modal-overlay");
 //   const closeModal = document.getElementById("close-modal");
 
-//   const restBtn = document.getElementById("clear-session");
+//   const continueBoxKey = "page2_continueBoxState";
+//   const pageKey = "page2_classifiedImages";
+//   const buttonsStateKey = "page2_buttonsState";
 //   let activeContainer = null;
-//   // 清除 sessionStorage
-//   // restBtn.addEventListener("click", () => {
-//   //   sessionStorage.clear();
-
-//   //   // 刷新頁面以回到初始狀態
-//   //   location.reload();
-//   // });
 
 //   // 記錄分類狀態
 //   let redFeetClassified = false;
@@ -95,13 +91,14 @@
 
 //       // 更新分類狀態
 //       updateState();
-
+//       checkAndHideContent();
 //       // 檢查是否所有圖片都已分類
 //       if (areAllImagesClassified()) {
 //         disableButtons();
 //         continueBox.forEach((box) => {
 //           box.classList.add("active");
 //         });
+//         sessionStorage.setItem(continueBoxKey, "active");
 //       }
 //     } else {
 //       modalOverlay.classList.remove("hidden");
@@ -115,7 +112,14 @@
 //     );
 //     return remainingImages.length === 0; //代表圖片被分類完了
 //   }
-
+//   function checkAndHideContent() {
+//     const remainingImages = document.querySelectorAll(
+//       ".content .img:not(.active):not(.disabled)"
+//     );
+//     if (remainingImages.length === 0) {
+//       classBox.style.display = "none";
+//     }
+//   }
 //   // 禁用按鈕
 //   function disableButtons() {
 //     redFeetButton.classList.add("disabled");
@@ -128,7 +132,7 @@
 //       redFeetButtonDisabled: redFeetButton.classList.contains("disabled"),
 //       nonRedFeetButtonDisabled: nonRedFeetButton.classList.contains("disabled"),
 //     };
-//     sessionStorage.setItem("buttonsState", JSON.stringify(buttonsState));
+//     sessionStorage.setItem(buttonsStateKey, JSON.stringify(buttonsState));
 //   }
 
 //   // 保存分類狀態到 sessionStorage
@@ -137,15 +141,12 @@
 //       redFeetClassified,
 //       nonRedFeetClassified,
 //     };
-//     sessionStorage.setItem(
-//       "classifiedImages",
-//       JSON.stringify(classifiedImages)
-//     );
+//     sessionStorage.setItem(pageKey, JSON.stringify(classifiedImages));
 //   }
 
 //   // 恢復分類狀態
 //   function restoreState() {
-//     const savedState = sessionStorage.getItem("classifiedImages");
+//     const savedState = sessionStorage.getItem(pageKey);
 //     if (savedState) {
 //       const { redFeetClassified, nonRedFeetClassified } =
 //         JSON.parse(savedState);
@@ -176,6 +177,13 @@
 //         nonRedFeetButton.classList.add("disabled");
 //       }
 //     }
+//     // 恢復繼續分類區塊的 active 狀態
+//     const savedContinueBoxState = sessionStorage.getItem(continueBoxKey);
+//     if (savedContinueBoxState === "active") {
+//       continueBox.forEach((box) => {
+//         box.classList.add("active");
+//       });
+//     }
 //   }
 
 //   // 恢復已分類圖片的位置並禁用
@@ -190,6 +198,7 @@
 //       }
 //     });
 //   }
+//   checkAndHideContent();
 // });
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -205,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const nonRedFeetZone = document.querySelector(".to-filter-non-red-feet");
   // 繼續分類區塊
   const continueBox = document.querySelectorAll(".continue-box");
-  // 原本鳥類區塊
+  // 原本鳥類區塊 (檢查是否存在)
   const classBox = document.querySelector(".class-box");
   // 遮罩
   const modalOverlay = document.querySelector(".modal-overlay");
@@ -241,24 +250,34 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // 紅色腳按鈕
-  redFeetButton.addEventListener("click", () => {
-    // 如果按鈕被禁用，直接返回
-    if (redFeetButton.classList.contains("disabled")) return;
+  if (redFeetButton) {
+    // 添加判斷確認是否有該按鈕
+    redFeetButton.addEventListener("click", () => {
+      // 如果按鈕被禁用，直接返回
+      if (redFeetButton.classList.contains("disabled")) return;
 
-    handleClassification("red-feet", redFeetZone, "red-feet");
-  });
+      handleClassification("red-feet", redFeetZone, "red-feet");
+    });
+  }
 
   // 非紅色腳按鈕
-  nonRedFeetButton.addEventListener("click", () => {
-    // 如果按鈕被禁用，直接返回
-    if (nonRedFeetButton.classList.contains("disabled")) return;
+  if (nonRedFeetButton) {
+    // 添加判斷確認是否有該按鈕
+    nonRedFeetButton.addEventListener("click", () => {
+      // 如果按鈕被禁用，直接返回
+      if (nonRedFeetButton.classList.contains("disabled")) return;
 
-    handleClassification("non-red-feet", nonRedFeetZone, "non-red-feet");
-  });
+      handleClassification("non-red-feet", nonRedFeetZone, "non-red-feet");
+    });
+  }
 
-  closeModal.addEventListener("click", () => {
-    modalOverlay.classList.add("hidden");
-  });
+  // 檢查是否有關閉按鈕並綁定事件
+  if (closeModal) {
+    // 添加判斷確認是否有該按鈕
+    closeModal.addEventListener("click", () => {
+      modalOverlay.classList.add("hidden");
+    });
+  }
 
   // 分類
   function handleClassification(expectedType, targetZone, type) {
@@ -306,14 +325,17 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     return remainingImages.length === 0; //代表圖片被分類完了
   }
+
   function checkAndHideContent() {
     const remainingImages = document.querySelectorAll(
       ".content .img:not(.active):not(.disabled)"
     );
-    if (remainingImages.length === 0) {
+    if (remainingImages.length === 0 && classBox) {
+      // 確認classBox是否存在
       classBox.style.display = "none";
     }
   }
+
   // 禁用按鈕
   function disableButtons() {
     redFeetButton.classList.add("disabled");
@@ -392,5 +414,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
   checkAndHideContent();
 });

@@ -16,6 +16,16 @@
 //   const buttonsStateKey = "page4_buttonsState";
 //   const continueBoxKey = "page4_continueBoxState";
 //   const page3Key = "page3_classifiedImages";
+//   const classifiedImages = "page7_classifiedImages";
+
+//   // 腳長繼續按鈕
+//   const filterShortFeet = document.querySelector(".filter-short-feet");
+//   // 腳短繼續按鈕
+//   const filterNonShortFeet = document.querySelector(".filter-non-short-feet");
+
+//   const btnSection = document.querySelector(".btn-section");
+//   const modalOverlay2 = document.querySelector(".modal-overlay2");
+//   const closeModal2 = document.getElementById("close-modal2");
 
 //   const classBox = document.querySelector(".class-box");
 //   // 遮罩
@@ -200,6 +210,43 @@
 //     });
 //   }
 //   checkAndHideContent();
+//   // 非黑色繼續按鈕
+//   filterShortFeet.addEventListener("click", (event) => {
+//     // 如果有disabled就打開彈窗
+//     if (filterShortFeet.classList.contains("disabled")) {
+//       // 阻止預設行為
+//       event.preventDefault();
+//       modalOverlay2.classList.remove("hidden");
+//     }
+//   });
+//   // 添加檢查是否存在 page3_classifiedImages
+//   if (sessionStorage.getItem(page3Key)) {
+//     filterShortFeet.classList.add("disabled");
+//   }
+//   // 黑色繼續按鈕
+//   filterNonShortFeet.addEventListener("click", (event) => {
+//     // 如果有disabled就打開彈窗
+//     if (filterNonShortFeet.classList.contains("disabled")) {
+//       // 阻止預設行為
+//       event.preventDefault();
+//       modalOverlay2.classList.remove("hidden");
+//     }
+//   });
+//   if (sessionStorage.getItem(classifiedImages)) {
+//     filterNonShortFeet.classList.add("disabled");
+//   }
+
+//   closeModal2.addEventListener("click", () => {
+//     modalOverlay2.classList.add("hidden");
+//   });
+
+//   if (
+//     sessionStorage.getItem(classifiedImages) &&
+//     sessionStorage.getItem(page3Key) &&
+//     btnSection.classList.contains("hidden")
+//   ) {
+//     btnSection.classList.remove("hidden");
+//   }
 // });
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -262,24 +309,30 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // 腳短按鈕
-  shortFeetButton.addEventListener("click", () => {
-    // 如果按鈕被禁用，直接返回
-    if (shortFeetButton.classList.contains("disabled")) return;
+  if (shortFeetButton) {
+    shortFeetButton.addEventListener("click", () => {
+      // 如果按鈕被禁用，直接返回
+      if (shortFeetButton.classList.contains("disabled")) return;
 
-    handleClassification("short-foot", shortFeetZone, "short-foot");
-  });
+      handleClassification("short-foot", shortFeetZone, "short-foot");
+    });
+  }
 
   // 腳長按鈕
-  longFeetButton.addEventListener("click", () => {
-    // 如果按鈕被禁用，直接返回
-    if (longFeetButton.classList.contains("disabled")) return;
+  if (longFeetButton) {
+    longFeetButton.addEventListener("click", () => {
+      // 如果按鈕被禁用，直接返回
+      if (longFeetButton.classList.contains("disabled")) return;
 
-    handleClassification("long-foot", longFeetZone, "long-foot");
-  });
+      handleClassification("long-foot", longFeetZone, "long-foot");
+    });
+  }
 
-  closeModal.addEventListener("click", () => {
-    modalOverlay.classList.add("hidden");
-  });
+  if (closeModal) {
+    closeModal.addEventListener("click", () => {
+      modalOverlay.classList.add("hidden");
+    });
+  }
 
   // 分類
   function handleClassification(expectedType, targetZone, type) {
@@ -338,8 +391,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 禁用按鈕
   function disableButtons() {
-    shortFeetButton.classList.add("disabled");
-    longFeetButton.classList.add("disabled");
+    if (shortFeetButton) {
+      shortFeetButton.classList.add("disabled");
+    }
+    if (longFeetButton) {
+      longFeetButton.classList.add("disabled");
+    }
     imageContainers.forEach((container) => {
       container.classList.add("disabled");
     });
@@ -415,38 +472,49 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   checkAndHideContent();
   // 非黑色繼續按鈕
-  filterShortFeet.addEventListener("click", (event) => {
-    // 如果有disabled就打開彈窗
-    if (filterShortFeet.classList.contains("disabled")) {
-      // 阻止預設行為
-      event.preventDefault();
-      modalOverlay2.classList.remove("hidden");
-    }
-  });
+  if (filterShortFeet) {
+    filterShortFeet.addEventListener("click", (event) => {
+      // 如果有disabled就打開彈窗
+      if (filterShortFeet.classList.contains("disabled")) {
+        // 阻止預設行為
+        event.preventDefault();
+        modalOverlay2.classList.remove("hidden");
+      }
+    });
+  }
   // 添加檢查是否存在 page3_classifiedImages
   if (sessionStorage.getItem(page3Key)) {
-    filterShortFeet.classList.add("disabled");
+    if (filterShortFeet) {
+      filterShortFeet.classList.add("disabled");
+    }
   }
   // 黑色繼續按鈕
-  filterNonShortFeet.addEventListener("click", (event) => {
-    // 如果有disabled就打開彈窗
-    if (filterNonShortFeet.classList.contains("disabled")) {
-      // 阻止預設行為
-      event.preventDefault();
-      modalOverlay2.classList.remove("hidden");
-    }
-  });
+  if (filterNonShortFeet) {
+    filterNonShortFeet.addEventListener("click", (event) => {
+      // 如果有disabled就打開彈窗
+      if (filterNonShortFeet.classList.contains("disabled")) {
+        // 阻止預設行為
+        event.preventDefault();
+        modalOverlay2.classList.remove("hidden");
+      }
+    });
+  }
   if (sessionStorage.getItem(classifiedImages)) {
-    filterNonShortFeet.classList.add("disabled");
+    if (filterNonShortFeet) {
+      filterNonShortFeet.classList.add("disabled");
+    }
   }
 
-  closeModal2.addEventListener("click", () => {
-    modalOverlay2.classList.add("hidden");
-  });
+  if (closeModal2) {
+    closeModal2.addEventListener("click", () => {
+      modalOverlay2.classList.add("hidden");
+    });
+  }
 
   if (
     sessionStorage.getItem(classifiedImages) &&
     sessionStorage.getItem(page3Key) &&
+    btnSection &&
     btnSection.classList.contains("hidden")
   ) {
     btnSection.classList.remove("hidden");

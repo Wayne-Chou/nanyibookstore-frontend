@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
-
-<head>
+  <head>
     @@include('src/html/include/head.html')
-</head>
+    <script src="assets/js/index.js"></script>
+  </head>
 
-<body>
+  <body>
     @@include('src/html/include/header.html')
     <div class="box">
       <div class="title">鳥類</div>
@@ -53,27 +53,31 @@
       </div>
 
       <div class="filter-btn">
-        <div class="black-btn"><button id="black-button">身體黑色</button></div>
-        <div class="non-black-btn">
-          <button id="non-black-button">身體非黑色</button>
+        <div class="flex-style1">
+          <div class="black-btn">
+            <button id="black-button">身體黑色</button>
+          </div>
+          <div class="filter-flex to-filter-black"></div>
+          <div class="continue-box">
+            <div>
+              <a class="btn filter-black" href="Classification-Mouth.html"
+                >繼續分類</a
+              >
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div class="filter-box">
-        <div class="filter-flex to-filter-black"></div>
-        <div class="filter-flex to-filter-non-black"></div>
-      </div>
-
-      <div class="continue-box">
-        <div>
-          <a class="btn filter-black" href="Classification-Mouth.html"
-            >繼續分類</a
-          >
-        </div>
-        <div>
-          <a class="btn filter-non-black" href="Classification-feet.html"
-            >繼續分類</a
-          >
+        <div class="flex-style1">
+          <div class="non-black-btn">
+            <button id="non-black-button">身體非黑色</button>
+          </div>
+          <div class="filter-flex to-filter-non-black"></div>
+          <div class="continue-box">
+            <div>
+              <a class="btn filter-non-black" href="Classification-feet.html"
+                >繼續分類</a
+              >
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -84,7 +88,7 @@
     <!-- 特徵彈窗 -->
     <div class="modal-overlay hidden">
       <div class="modal">
-        <p id="modal-message">特徵分類不對,請再仔細看看</p>
+        <p id="modal-message">特徵分類不對，請再仔細看看。</p>
         <button id="close-modal">x</button>
       </div>
     </div>

@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&family=Noto+Serif+TC:wght@200..900&display=swap" rel="stylesheet">
   <link href="assets/css/style.min.css" rel="stylesheet">
   <script src="assets/js/script.min.js"></script>
+  <script src="assets/js/ClassificationShortFeet.js"></script>
 </head>
 
 <body>
@@ -33,24 +34,53 @@
       <div class="img"><img alt="Bird 3" src="assets/img/bird3.webp" data-foot-size="short-foot" data-lip-color="red-feet" data-type="non-black"></div>
       <div class="img"><img alt="Bird 4" src="assets/img/bird4.webp" data-foot-size="long-foot" data-lip-color="non-red-feet" data-type="non-black"></div>
       <div class="img"><img alt="Bird 5" src="assets/img/bird5.webp" data-foot-size="long-foot" data-lip-color="non-red-feet" data-type="non-black"></div>
-    </div>
+    </div><!-- <div class="filter-btn">
+        <div class="short-feet-btn">
+          <button id="short-feet-button">腳短</button>
+        </div>
+        <div class="non-short-feet-btn">
+          <button id="non-short-feet-button">腳長</button>
+        </div>
+      </div>
+
+      <div class="filter-box">
+        <div class="filter-flex to-filter-short-feet"></div>
+        <div class="filter-flex to-filter-non-short-feet"></div>
+      </div>
+
+      <div class="continue-box">
+        <div>
+          <a class="btn filter-short-feet" href="Classification-Mouth2.html"
+            >繼續分類</a
+          >
+        </div>
+        <div>
+          <a class="btn filter-non-short-feet" href="Classification-Mouth3.html"
+            >繼續分類</a
+          >
+        </div>
+      </div> -->
     <div class="filter-btn">
-      <div class="short-feet-btn"><button id="short-feet-button">腳短</button></div>
-      <div class="non-short-feet-btn"><button id="non-short-feet-button">腳長</button></div>
-    </div>
-    <div class="filter-box">
-      <div class="filter-flex to-filter-short-feet"></div>
-      <div class="filter-flex to-filter-non-short-feet"></div>
-    </div>
-    <div class="continue-box">
-      <div><a class="btn filter-short-feet" href="Classification-Mouth2.html">繼續分類</a></div>
-      <div><a class="btn filter-non-short-feet" href="Classification-Mouth3.html">繼續分類</a></div>
+      <div class="flex-style1">
+        <div class="short-feet-btn"><button id="short-feet-button">腳短</button></div>
+        <div class="filter-flex to-filter-short-feet"></div>
+        <div class="continue-box">
+          <div><a class="btn filter-short-feet" href="Classification-Mouth2.html">繼續分類</a></div>
+        </div>
+      </div>
+      <div class="flex-style1">
+        <div class="non-short-feet-btn"><button id="non-short-feet-button">腳長</button></div>
+        <div class="filter-flex to-filter-non-short-feet"></div>
+        <div class="continue-box">
+          <div><a class="btn filter-non-short-feet" href="Classification-Mouth3.html">繼續分類</a></div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="hidden btn-section button-group continue-box"><a class="btn" href="jiansuo-2.html">生成檢索表</a></div><!-- 特徵彈窗 -->
+  <div class="continue-box btn-section button-group hidden"><a class="btn" href="jiansuo-2.html">生成檢索表</a></div><!-- 特徵彈窗 -->
   <div class="hidden modal-overlay">
     <div class="modal">
-      <p id="modal-message">特徵分類不對,請再仔細看看</p><button id="close-modal">x</button>
+      <p id="modal-message">特徵分類不對，請再仔細看看。</p><button id="close-modal">x</button>
     </div>
   </div>
   <div class="hidden modal-overlay modal-overlay2">
