@@ -18,7 +18,7 @@ body {
   font-family: "Noto Sans TC";
   font-size: 64px;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   line-height: normal;
   letter-spacing: 6.4px;
   text-align: center;
@@ -38,7 +38,7 @@ body {
     letter-spacing: 1.5px;
     padding: 8px 32px;
     text-align: center;
-    max-width: 180px;
+    max-width: 240px;
     width: 100%;
     margin: 0 auto 30px;
   }
@@ -168,6 +168,10 @@ body {
     color: #fff;
     border: 3px solid #fff;
     background: #514d94;
+  }
+  &:active {
+    box-shadow: 1px 2px #514d94;
+    transform: translateY(2px);
   }
 }
 .continue-box {
@@ -299,7 +303,7 @@ body {
 .jiansuo-img {
   max-width: 1230px;
   width: 100%;
-  margin: 0 auto;
+  margin: 0 auto 30px;
   img {
     width: 100%;
   }
@@ -312,6 +316,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+
   .btn {
     text-decoration: none;
     background: #fbebae;
@@ -329,12 +334,24 @@ body {
     transition: all 0.3s;
     border: none;
     border-radius: unset;
+    cursor: pointer;
+    &:hover {
+      color: #fff;
+      background: #f9be00;
+
+      box-shadow: 2px 5px #6c5836;
+    }
+    &:active {
+      box-shadow: 1px 2px #6c5836;
+      transform: translateY(2px);
+    }
   }
 }
 
 // 排版
 .flex-style1 {
   display: flex;
+  // align-items: center;
   flex-direction: column;
   gap: 30px;
   #non-red-feet-button {
