@@ -226,7 +226,7 @@ function cleanCSSTask() {
 function cleanJsTask() {
   return (
     src(config.jsDir)
-      .pipe(concat(config.js_out_name))
+      // .pipe(concat(config.js_out_name))
       // .pipe(terser())
       .pipe(dest(static_js_dir))
   );
