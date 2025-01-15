@@ -224,7 +224,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const pageKey = "page2_classifiedImages";
   const buttonsStateKey = "page2_buttonsState";
   let activeContainer = null;
+  const resetButtons = document.querySelectorAll(".clear-session");
 
+  if (resetButtons.length > 0) {
+    resetButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        sessionStorage.clear();
+        location.reload();
+      });
+    });
+  }
   // 記錄分類狀態
   let redFeetClassified = false;
   let nonRedFeetClassified = false;

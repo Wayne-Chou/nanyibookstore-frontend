@@ -297,14 +297,12 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeContainer = null;
 
   // 清除 sessionStorage
-  if (resetButtons.length > 0) {
-    resetButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        sessionStorage.clear();
-        location.reload();
-      });
+  resetButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      sessionStorage.clear();
+      location.reload();
     });
-  }
+  });
 
   // 記錄分類狀態
   let blackClassified = false;

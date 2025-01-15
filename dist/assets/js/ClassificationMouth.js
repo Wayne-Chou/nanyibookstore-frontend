@@ -22,7 +22,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalOverlay = document.querySelector(".modal-overlay");
   const closeModal = document.getElementById("close-modal");
   let activeContainer = null;
+  const resetButtons = document.querySelectorAll(".clear-session");
 
+  if (resetButtons.length > 0) {
+    resetButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        sessionStorage.clear();
+        location.reload();
+      });
+    });
+  }
   // 記錄分類狀態
   let redLipsClassified = false;
   let nonRedLipsClassified = false;

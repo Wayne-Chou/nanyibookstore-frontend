@@ -223,7 +223,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const classBox = document.querySelector(".class-box");
   const modalOverlay = document.querySelector(".modal-overlay");
   const closeModal = document.getElementById("close-modal");
+  const resetButtons = document.querySelectorAll(".clear-session");
 
+  if (resetButtons.length > 0) {
+    resetButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        sessionStorage.clear();
+        location.reload();
+      });
+    });
+  }
   // 如果關鍵元素不存在則跳出
   if (
     !erectCrestButton ||

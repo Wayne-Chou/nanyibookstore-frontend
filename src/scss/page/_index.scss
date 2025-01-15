@@ -182,8 +182,8 @@ body {
   }
 }
 .continue-box {
-  max-width: 1230px;
-  width: 100%;
+  // max-width: 1230px;
+  // width: 100%;
   margin: 0 auto;
   display: flex;
   justify-content: space-around;
@@ -315,7 +315,7 @@ body {
     width: 100%;
   }
 }
-.btn-section {
+.btn-box {
   position: fixed;
   bottom: 10px;
   left: 50%;
@@ -323,6 +323,46 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  .rest-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    .btn {
+      text-decoration: none;
+      background: #fbebae;
+      padding: 8px 32px;
+      color: #6c5836;
+      font-family: "Noto Sans TC";
+      font-size: 26px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+      letter-spacing: 1.3px;
+      box-shadow: 2px 5px #f9be00;
+      transition: all 0.3s;
+      border: none;
+      border-radius: unset;
+      cursor: pointer;
+      &:hover {
+        color: #fff;
+        background: #f9be00;
+        box-shadow: 2px 5px #6c5836;
+      }
+      &:active {
+        box-shadow: 1px 2px #6c5836;
+        transform: translateY(2px);
+      }
+    }
+  }
+}
+.btn-section {
+  // position: fixed;
+  // bottom: 10px;
+  // left: 50%;
+  // transform: translateX(-50%);
+  // display: flex;
+  // align-items: center;
+  // gap: 10px;
 
   .btn {
     text-decoration: none;

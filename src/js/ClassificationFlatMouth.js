@@ -219,7 +219,16 @@ document.addEventListener("DOMContentLoaded", () => {
   // 記錄分類狀態
   let flatMouthClassified = false;
   let nonFlatMouthClassified = false;
+  const resetButtons = document.querySelectorAll(".clear-session");
 
+  if (resetButtons.length > 0) {
+    resetButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        sessionStorage.clear();
+        location.reload();
+      });
+    });
+  }
   // 恢復先前分類狀態
   restoreState();
 
